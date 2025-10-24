@@ -1,0 +1,19 @@
+.welcome-box {
+    background-color: #d4edda; /* light green */
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    color: #155724;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.task-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.task-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #ccc;
+}

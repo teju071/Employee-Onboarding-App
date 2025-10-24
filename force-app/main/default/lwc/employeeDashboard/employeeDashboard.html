@@ -1,0 +1,18 @@
+<template>
+    <div if:true={employee}>
+        <div class="welcome-box">
+            <h2>Welcome, {employee.Name} 👋</h2>
+            <p>Your onboarding dashboard is ready. Below are your tasks:</p>
+            <lightning-progress-bar value={progress} size="medium"></lightning-progress-bar>
+            <p>{progress}% completed</p>
+        </div>
+
+        <template if:true={tasks}>
+            <ul class="task-list">
+                <template for:each={tasks} for:item="task">
+                    <li key={task.Id}>{task.Name} — {task.Status__c}</li>
+                </template>
+            </ul>
+        </template>
+    </div>
+</template>

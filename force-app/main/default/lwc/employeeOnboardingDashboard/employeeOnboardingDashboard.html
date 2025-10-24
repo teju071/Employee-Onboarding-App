@@ -1,0 +1,68 @@
+<template>
+  <lightning-card>
+    <div class="dashboard-wrapper">
+      <!-- Company Heading -->
+      <div class="slds-text-heading_large slds-text-align_center slds-m-bottom_medium company-heading">
+        Bubbleforce
+      </div>
+
+      <!-- Filters -->
+      <div class="slds-grid slds-wrap slds-m-bottom_medium">
+        <div class="slds-col slds-size_1-of-2">
+          <lightning-input class="input-field" label="Search by Name" value={searchKey} onchange={handleSearchChange}></lightning-input>
+        </div>
+        <div class="slds-col slds-size_1-of-2">
+          <lightning-combobox
+            class="input-field"
+            label="Filter by Background Status"
+            value={statusFilter}
+            options={statusOptions}
+            onchange={handleStatusChange}>
+          </lightning-combobox>
+        </div>
+      </div>
+
+      <!-- Employee Cards Grid -->
+      <div class="slds-grid slds-wrap">
+        <template for:each={employees} for:item="emp">
+          <div key={emp.Id} class="slds-col slds-size_1-of-3 slds-m-around_medium">
+            <div class="card-background slds-box slds-p-around_medium">
+              <h3 class="slds-text-heading_medium">{emp.Name}</h3>
+              <p><strong>ID:</strong> {emp.EmployeeId}</p>
+              <p><strong>Joining Date:</strong> {emp.JoiningDate}</p>
+
+              <!-- Status Badges -->
+              <div class="slds-m-top_small slds-m-bottom_small">
+                <lightning-badge label={emp.completedLabel} class="slds-theme_success slds-m-right_x-small"></lightning-badge>
+                <lightning-badge label={emp.inProgressLabel} class="slds-theme_warning slds-m-right_x-small"></lightning-badge>
+                <lightning-badge label={emp.notStartedLabel} class="slds-theme_error slds-m-right_x-small"></lightning-badge>
+                <lightning-badge label={emp.BackgroundCheckStatus} class={emp.statusClass}></lightning-badge>
+              </div>
+
+              <!-- Progress Bar (only if Verified) -->
+              <template if:true={emp.showProgress}>
+                <div class="slds-m-bottom_medium">
+                  <lightning-progress-bar value={emp.progress} size="medium"></lightning-progress-bar>
+                  <p class="slds-text-body_small slds-m-top_x-small">Progress: {emp.progress}% Completed</p>
+                </div>
+              </template>
+
+              <!-- Action Button -->
+              <lightning-button label="Run Background Check"
+                                variant="brand"
+                                onclick={handleBackgroundCheck}
+                                data-id={emp.Id}
+                                class="slds-m-top_medium"
+                                disabled={isLoading}>
+              </lightning-button>
+
+              <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Running check..." size="small"></lightning-spinner>
+              </template>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </lightning-card>
+</template>

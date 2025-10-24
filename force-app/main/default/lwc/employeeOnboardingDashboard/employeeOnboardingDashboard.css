@@ -1,0 +1,29 @@
+.dashboard-wrapper {
+  background-color: #ffeef2; /* light pink */
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+
+.company-heading {
+  font-weight: bold;
+  color: #d6336c; /* deep pink accent */
+}
+
+.card-background {
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-background:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.input-field lightning-input,
+.input-field lightning-combobox {
+  --slds-c-input-color-background: #ffffff;
+  --slds-c-input-color-border: #d8dde6;
+  --slds-c-input-text-color: #1e1e1e;
+}
